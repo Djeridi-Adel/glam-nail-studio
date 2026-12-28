@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Glam Nail Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Glam Nail Studio, prothésiste ongulaire : pose d'ongles mains et pieds. Prestations, prix et rendez-vous en ligne.">
+<meta name="theme-color" content="#12020f">
+<link rel="icon" href="media/icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--SITE-->
+<header class="top">
+  <a class="brand" href="#accueil">Glam Nail Studio</a>
+  <nav aria-label="Principal"><a href="#realisations">Réalisations</a><a href="#rdv" class="btn small">Rendez-vous</a></nav>
+</header>
+<main id="accueil">
+  <section class="hero">
+    <div class="logo"><img src="media/logo.jpg" width="1254" height="1254" alt="Glam Nail Studio, prothésiste ongulaire"></div>
+    <img class="shot" src="media/mains-french-amande.jpg" width="1400" height="1867" alt="Mains aux ongles amande, French blanche">
+    <div class="pitch">
+      <h1>Prestations Mains & Pieds</h1>
+      <p class="prestations">Manucure russe • Semi-renforcé • Gainage sur ongles naturels • Pose complète • Pédicure russe.</p>
+      <p class="invitation">Choisissez votre prestation et réservez en ligne!</p>
+      <a class="btn" href="#rdv">Prendre rendez-vous</a>
+    </div>
+  </section>
+
+  <section class="band rdv" id="rdv">
+    <h2>Prestations et rendez-vous</h2>
+    <p id="rule" class="lead"></p>
+    <div class="cols">
+      <div id="tarifs"></div>
+      <form id="book" novalidate>
+        <div id="cal"><p class="hint">Choisissez une prestation pour voir les jours disponibles.</p></div>
+        <div id="slots" aria-live="polite"></div>
+        <fieldset id="who" hidden>
+          <legend>Vos coordonnées</legend>
+          <label for="b-name">Prénom et nom</label><input id="b-name" autocomplete="name" maxlength="80" required>
+          <label for="b-email">Email, pour la confirmation</label><input id="b-email" type="email" autocomplete="email" maxlength="120" required>
+          <label for="b-phone">Téléphone</label><input id="b-phone" type="tel" autocomplete="tel" maxlength="25" required>
+          <label for="b-note">Message (facultatif)</label><textarea id="b-note" rows="2" maxlength="500"></textarea>
+          <input id="b-website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p id="recap" class="recap"></p>
+          <p id="err" class="err" role="alert"></p>
+          <button class="btn" id="send">Confirmer le rendez-vous</button>
+          <p class="hint">Vos coordonnées servent uniquement à gérer votre rendez-vous.</p>
+        </fieldset>
+      </form>
+      <div id="done" hidden tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="band works" id="realisations">
+    <h2>Réalisations</h2>
+    <div id="gallery"></div>
+  </section>
+</main>
+<footer class="band">
+  <h2>Suivez le salon</h2>
+  <div id="socials"></div>
+  <p id="contact"></p>
+  <p class="fine"><a href="mentions">Mentions légales</a><a href="gestion">Espace pro</a></p>
+</footer>
+<!--/SITE-->
+<script type="module" src="site.js"></script>
+</body>
+</html>

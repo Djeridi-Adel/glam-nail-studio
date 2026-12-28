@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Espace pro</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="media/icone.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gestion.css"></head>
+<body>
+<!--PRO-->
+<div id="p-login" class="band page" hidden>
+  <h1>Espace pro</h1>
+  <form id="p-loginform"><label for="p-pass">Mot de passe</label><input id="p-pass" type="password" autocomplete="current-password" required><p id="p-loginerr" class="err" role="alert"></p><button class="btn">Se connecter</button></form>
+</div>
+<div id="p-app" hidden>
+  <div class="ptop">
+    <div class="tabs" role="tablist" aria-label="Espace pro">
+      <button role="tab" id="p-t-cal" data-tab="cal">Calendrier</button><button role="tab" id="p-t-svc" data-tab="svc">Prestations</button><button role="tab" id="p-t-hrs" data-tab="hrs">Horaires</button><button role="tab" id="p-t-med" data-tab="med">Photos et vidéos</button><button role="tab" id="p-t-ics" data-tab="ics">Google Agenda</button>
+    </div>
+    <button id="p-logout" class="link">Se déconnecter</button>
+  </div>
+  <p id="p-msg" role="status"></p>
+  <section id="p-cal">
+    <div class="bar">
+      <h1 id="p-title"></h1>
+      <div class="acts"><button class="btn ghost small" id="p-prev" aria-label="Semaine précédente">‹</button><button class="btn ghost small" id="p-today">Aujourd’hui</button><button class="btn ghost small" id="p-next" aria-label="Semaine suivante">›</button>
+      <button class="btn small" id="p-add">Ajouter un rendez-vous</button><button class="btn ghost small" id="p-block">Bloquer des heures</button></div>
+    </div>
+    <div id="p-week"></div>
+  </section>
+  <section id="p-svc" hidden><h1>Prestations et prix</h1><p class="lead">Une prestation décochée n’apparaît plus sur le site. Les rendez-vous déjà pris gardent leur prix.</p><div id="p-svcs"></div><div class="acts"><button class="btn ghost" id="p-svcadd">Ajouter une prestation</button><button class="btn" id="p-svcsave">Enregistrer</button></div></section>
+  <section id="p-hrs" hidden><h1>Horaires d’ouverture</h1><p class="lead">Les rendez-vous se terminent toujours avant la fermeture. La seconde plage sert à prévoir une pause.</p><div id="p-days"></div><button class="btn" id="p-hrssave">Enregistrer</button></section>
+  <section id="p-med" hidden><h1>Photos et vidéos</h1><p class="lead">Les 12 premières s’affichent d’emblée sur le site, les autres après un clic. Chaque changement est enregistré tout de suite.</p>
+  <div class="acts"><label class="btn" for="p-files">Ajouter des photos ou vidéos</label><input type="file" id="p-files" accept="image/*,video/*" multiple></div>
+  <p class="hint">Vidéos : 60 secondes maximum. Le son et la position GPS sont retirés. Pour déplacer une image, changez sa place ou faites-la glisser à la souris.</p>
+  <ul id="p-jobs" role="status"></ul><div id="p-meds"></div></section>
+  <section id="p-ics" hidden><h1>Google Agenda</h1><p class="lead">Ce lien affiche vos rendez-vous dans Google Agenda. Il contient les noms et numéros de vos clientes : ne le partagez pas.</p><label for="p-feed">Lien secret</label><input id="p-feed" readonly><p><button class="btn" id="p-copy">Copier le lien</button></p>
+  <ol><li>Sur ordinateur, ouvrez Google Agenda.</li><li>À côté de « Autres agendas », cliquez sur + puis « À partir de l’URL ».</li><li>Collez le lien et ajoutez l’agenda.</li></ol><p class="hint">Google relit le lien à son rythme : un nouveau rendez-vous peut mettre plusieurs heures à s’afficher. Le calendrier de cette page est toujours à jour. Les événements créés dans Google ne bloquent pas le site.</p></section>
+</div>
+<dialog id="p-dlg" aria-labelledby="p-dlgt"><div class="dhead"><h2 id="p-dlgt"></h2><button class="link" id="p-close">Fermer</button></div><div id="p-dlgb"></div></dialog>
+<!--/PRO-->
+<script type="module" src="gestion.js"></script>
+</body></html>
