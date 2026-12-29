@@ -9,7 +9,7 @@
 <div id="p-app" hidden>
   <div class="ptop">
     <div class="tabs" role="tablist" aria-label="Espace pro">
-      <button role="tab" id="p-t-cal" data-tab="cal">Calendrier</button><button role="tab" id="p-t-svc" data-tab="svc">Prestations</button><button role="tab" id="p-t-hrs" data-tab="hrs">Horaires</button><button role="tab" id="p-t-med" data-tab="med">Photos et vidéos</button><button role="tab" id="p-t-ics" data-tab="ics">Google Agenda</button>
+      <button role="tab" id="p-t-cal" data-tab="cal">Calendrier</button><button role="tab" id="p-t-svc" data-tab="svc">Prestations</button><button role="tab" id="p-t-hrs" data-tab="hrs">Horaires</button><button role="tab" id="p-t-med" data-tab="med">Photos et vidéos</button><button role="tab" id="p-t-ics" data-tab="ics">Agenda Iphone</button>
     </div>
     <button id="p-logout" class="link">Se déconnecter</button>
   </div>
@@ -28,8 +28,20 @@
   <div class="acts"><label class="btn" for="p-files">Ajouter des photos ou vidéos</label><input type="file" id="p-files" accept="image/*,video/*" multiple></div>
   <p class="hint">Vidéos : 60 secondes maximum. Le son et la position GPS sont retirés. Pour déplacer une image, changez sa place ou faites-la glisser à la souris.</p>
   <ul id="p-jobs" role="status"></ul><div id="p-meds"></div></section>
-  <section id="p-ics" hidden><h1>Google Agenda</h1><p class="lead">Ce lien affiche vos rendez-vous dans Google Agenda. Il contient les noms et numéros de vos clientes : ne le partagez pas.</p><label for="p-feed">Lien secret</label><input id="p-feed" readonly><p><button class="btn" id="p-copy">Copier le lien</button></p>
-  <ol><li>Sur ordinateur, ouvrez Google Agenda.</li><li>À côté de « Autres agendas », cliquez sur + puis « À partir de l’URL ».</li><li>Collez le lien et ajoutez l’agenda.</li></ol><p class="hint">Google relit le lien à son rythme : un nouveau rendez-vous peut mettre plusieurs heures à s’afficher. Le calendrier de cette page est toujours à jour. Les événements créés dans Google ne bloquent pas le site.</p></section>
+  <section id="p-ics" hidden>
+    <h1>Agenda iPhone</h1>
+    <p class="lead">Ce lien affiche vos rendez-vous dans l’app Calendrier de votre iPhone. Il contient les noms et numéros de vos clientes : ne le partagez pas.</p>
+    <label for="p-feed">Lien secret</label>
+    <input id="p-feed" readonly>
+    <p><button class="btn" id="p-copy">Copier le lien</button></p>
+    <ol>
+      <li>Sur votre iPhone, copiez le lien, puis ouvrez l’app Calendrier.</li>
+      <li>Touchez « Calendriers », puis « Ajouter un calendrier ».</li>
+      <li>Choisissez « Ajouter un calendrier avec abonnement », collez le lien et touchez « S’abonner ».</li>
+    </ol>
+    <p class="hint">L’iPhone relit le lien à son rythme : un nouveau rendez-vous peut mettre un moment à s’afficher. Le calendrier de cette page est toujours à jour. Les événements créés dans l’iPhone ne bloquent pas le site.</p>
+  </section>
+
 </div>
 <dialog id="p-dlg" aria-labelledby="p-dlgt"><div class="dhead"><h2 id="p-dlgt"></h2><button class="link" id="p-close">Fermer</button></div><div id="p-dlgb"></div></dialog>
 <!--/PRO-->

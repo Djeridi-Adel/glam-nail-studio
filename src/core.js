@@ -60,7 +60,7 @@ export function ics(bookings, now, { pro = false, name = 'Rendez-vous', address 
 export function mailFor(kind, b, salon) {
   const when = `${frDate(b.date)} à ${frTime(b.start_min)}`;
   const link = `${salon.url}/rdv?t=${b.token}`;
-  const rows = [['Prestation', b.label], ['Date', when], ['Durée', `${b.end_min - b.start_min} min`], ['Prix', euros(b.price_cents)], ['Adresse', salon.address]].filter(r => r[1]);
+  const rows = [['Prestation', b.label], ['Date', when], ['Durée', b.end_min - b.start_min < 60 ? `${b.end_min - b.start_min} min` : frTime(b.end_min - b.start_min)], ['Prix', euros(b.price_cents)], ['Adresse', salon.address]].filter(r => r[1]);
   const T = {
     confirmed: [`Rendez-vous confirmé : ${when}`, `Bonjour ${b.name}, votre rendez-vous est confirmé.`],
     cancelled: [`Rendez-vous annulé : ${when}`, `Bonjour ${b.name}, votre rendez-vous a été annulé.`],

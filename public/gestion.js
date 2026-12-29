@@ -86,10 +86,12 @@ async function newBooking(d, m) {
   <label for="p-n-svc2">Seconde prestation (facultatif)</label><select id="p-n-svc2"><option value="">Aucune</option>${services.map(s => `<option value="${s.id}">${esc(s.name)} (${long(s.minutes)}, ${euros(s.price_cents)})</option>`).join('')}</select>
   <div class="pair"><div><label for="p-n-phone">Téléphone</label><input id="p-n-phone" type="tel" maxlength="25"></div><div><label for="p-n-email">Email (facultatif)</label><input id="p-n-email" type="email" maxlength="120"></div></div>
   <label for="p-n-note">Note</label><input id="p-n-note" maxlength="500"><p class="hint">Avec un email, la cliente reçoit la confirmation.</p><p id="p-derr" class="err" role="alert"></p><button class="btn">Ajouter</button></form>`);
-  $('p-nf').onsubmit = e => { e.preventDefault(); const b = e.submitter; b.disabled = true; run(async () => {
-    const day = $('p-n-date').value, r = await call('POST', '/pro/bookings', { name: $('p-n-name').value, date: day, start: toMin($('p-n-time').value), services: [$('p-n-svc').value, $('p-n-svc2').value].filter(Boolean).map(Number), phone: $('p-n-phone').value, email: $('p-n-email').value, note: $('p-n-note').value });
-    from = day; sel = day; await done('Rendez-vous ajouté. ' + mailText(r.mail), r.mail === 'failed');
-  }, $('p-derr')).finally(() => { b.disabled = false; }); };
+  $('p-nf').onsubmit = e => {
+    e.preventDefault(); const b = e.submitter; b.disabled = true; run(async () => {
+      const day = $('p-n-date').value, r = await call('POST', '/pro/bookings', { name: $('p-n-name').value, date: day, start: toMin($('p-n-time').value), services: [$('p-n-svc').value, $('p-n-svc2').value].filter(Boolean).map(Number), phone: $('p-n-phone').value, email: $('p-n-email').value, note: $('p-n-note').value });
+      from = day; sel = day; await done('Rendez-vous ajouté. ' + mailText(r.mail), r.mail === 'failed');
+    }, $('p-derr')).finally(() => { b.disabled = false; });
+  };
 }
 const def = () => (sel >= week.today ? sel : week.today);
 $('p-add').onclick = () => run(() => newBooking(def(), 600));
@@ -100,19 +102,21 @@ $('p-block').onclick = () => {
   <label for="p-b-r">Motif, visible par vous seule</label><input id="p-b-r" maxlength="80" placeholder="Congés"><p id="p-derr" class="err" role="alert"></p><button class="btn">Bloquer</button></form>`);
   $('p-b-all').onchange = e => { $('p-b-h').hidden = e.target.checked; };
   $('p-b-from').onchange = e => { if ($('p-b-to').value < e.target.value) $('p-b-to').value = e.target.value; };
-  $('p-bf').onsubmit = e => { e.preventDefault(); run(async () => {
-    const all = $('p-b-all').checked, f = $('p-b-from').value;
-    const r = await call('POST', '/pro/blocks', { from: f, to: $('p-b-to').value, start: all ? 0 : toMin($('p-b-s').value), end: all ? 1440 : toMin($('p-b-e').value), reason: $('p-b-r').value });
-    from = f; sel = f; await done(r.conflicts ? `Heures bloquées. ${r.conflicts} rendez-vous déjà pris sur cette période : ils restent valables tant que vous ne les annulez pas.` : 'Heures bloquées.', r.conflicts > 0);
-  }, $('p-derr')); };
+  $('p-bf').onsubmit = e => {
+    e.preventDefault(); run(async () => {
+      const all = $('p-b-all').checked, f = $('p-b-from').value;
+      const r = await call('POST', '/pro/blocks', { from: f, to: $('p-b-to').value, start: all ? 0 : toMin($('p-b-s').value), end: all ? 1440 : toMin($('p-b-e').value), reason: $('p-b-r').value });
+      from = f; sel = f; await done(r.conflicts ? `Heures bloquées. ${r.conflicts} rendez-vous déjà pris sur cette période : ils restent valables tant que vous ne les annulez pas.` : 'Heures bloquées.', r.conflicts > 0);
+    }, $('p-derr'));
+  };
 };
 
 // --- Prestations ---
 async function loadServices() { services = (await call('GET', '/pro/services')).services; drawServices(); }
 function drawServices() {
-  $('p-svcs').innerHTML = services.map((s, i) => `<div class="srow"><input type="checkbox" id="p-s-a${i}" ${s.active ? 'checked' : ''} aria-label="Afficher sur le site"><div class="n"><label for="p-s-n${i}">Nom</label><input id="p-s-n${i}" value="${esc(s.name)}" maxlength="80"></div><div class="c"><label for="p-s-c${i}">Catégorie</label><input id="p-s-c${i}" value="${esc(s.category)}" maxlength="40"></div><div><label for="p-s-m${i}">Minutes</label><input id="p-s-m${i}" type="number" min="5" max="480" step="5" value="${s.minutes}"></div><div><label for="p-s-p${i}">Prix (€)</label><input id="p-s-p${i}" inputmode="decimal" value="${s.price_cents === null ? '' : String(s.price_cents / 100).replace('.', ',')}"></div><button class="link x" data-del="${i}" aria-label="Supprimer ${esc(s.name)}">Supprimer</button></div>`).join('');
+  $('p-svcs').innerHTML = services.map((s, i) => `<div class="srow"><input type="checkbox" id="p-s-a${i}" ${s.active ? 'checked' : ''} aria-label="Afficher sur le site"><div class="n"><label for="p-s-n${i}">Nom</label><input id="p-s-n${i}" value="${esc(s.name)}" maxlength="80"></div><div class="c"><label for="p-s-c${i}">Catégorie</label><input id="p-s-c${i}" value="${esc(s.category)}" maxlength="40"></div><div><label for="p-s-m${i}">Durée</label><input id="p-s-m${i}" type="time" min="00:05" max="08:00" step="300" value="${toHM(s.minutes)}"></div><div><label for="p-s-p${i}">Prix (€)</label><input id="p-s-p${i}" inputmode="decimal" value="${s.price_cents === null ? '' : String(s.price_cents / 100).replace('.', ',')}"></div><button class="link x" data-del="${i}" aria-label="Supprimer ${esc(s.name)}">Supprimer</button></div>`).join('');
 }
-const readServices = () => services.map((s, i) => { const p = parseFloat($('p-s-p' + i).value.replace(',', '.')); return { id: s.id, active: $('p-s-a' + i).checked, name: $('p-s-n' + i).value, category: $('p-s-c' + i).value, minutes: Math.round(+$('p-s-m' + i).value), price_cents: isNaN(p) ? null : Math.round(p * 100) }; });
+const readServices = () => services.map((s, i) => { const p = parseFloat($('p-s-p' + i).value.replace(',', '.')); return { id: s.id, active: $('p-s-a' + i).checked, name: $('p-s-n' + i).value, category: $('p-s-c' + i).value, minutes: toMin($('p-s-m' + i).value), price_cents: isNaN(p) ? null : Math.round(p * 100) }; });
 $('p-svcs').onclick = e => { const i = e.target.dataset.del; if (i !== undefined) { services = readServices(); services.splice(+i, 1); drawServices(); say('Prestation retirée. Enregistrez pour valider.'); } };
 $('p-svcadd').onclick = () => { services = [...readServices(), { active: 1, name: '', category: 'Mains', minutes: 60, price_cents: null }]; drawServices(); $('p-s-n' + (services.length - 1)).focus(); };
 $('p-svcsave').onclick = () => run(async () => { services = (await call('PUT', '/pro/services', { services: readServices() })).services; drawServices(); say('Prestations enregistrées. Le site est à jour.'); });

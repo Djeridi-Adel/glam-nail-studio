@@ -8,8 +8,15 @@ CREATE INDEX blocks_date ON blocks (date);
 CREATE TABLE login_failures (ip TEXT NOT NULL, at INTEGER NOT NULL);
 -- Prestations relevées sur la page actuelle du salon.
 INSERT INTO services (category, name, minutes, price_cents, position) VALUES
- ('Mains','Pose complète gel ou couleur',120,4000,0),('Mains','Pose capsule gel (French)',120,4500,1),('Mains','Remplissage capsule (3 semaines)',90,4000,2),
- ('Mains','Gel sur ongle naturel',90,3500,3),('Mains','Remplissage gel sur ongle naturel',90,3500,4),('Mains','Semi-permanent renforcé',60,3000,5),
- ('Pieds','Gel pieds French avec rallongement',90,4000,6),('Pieds','Gel pieds avec rallongement',40,3500,7),('Pieds','Semi-permanent pieds',40,3000,8);
+ ('Mains','Pose complète gel ou couleur',120,4000,0),
+ ('Mains','Pose capsule gel (French)',120,4500,1),
+ ('Mains','Remplissage capsule (3 semaines)',90,4000,2),
+ ('Mains','Gel sur ongle naturel',90,3500,3),
+ ('Mains','Remplissage gel sur ongle naturel',90,3500,4),
+ ('Mains','Semi-permanent renforcé',60,3000,5),
+ ('Mains','Remplissage capsule french (3 semaines)',90,4500,6),
+ ('Pieds','Gel pieds French avec rallongement',90,4000,7),
+ ('Pieds','Gel pieds avec rallongement',40,3500,8),
+ ('Pieds','Semi-permanent pieds',40,3000,9);
 -- Du mardi au samedi, 10 h à 18 h sans pause. 18 h = fin de la dernière prestation.
 INSERT INTO hours (weekday, start_min, end_min) VALUES (2,600,1080),(3,600,1080),(4,600,1080),(5,600,1080),(6,600,1080);
