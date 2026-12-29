@@ -2,9 +2,9 @@
   "name": "glam-nail-studio",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/agenda/*", "/medias/*"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/sitemap.xml", "/robots.txt", "/api/*", "/agenda/*", "/medias/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "glam-nail-studio", "database_id": "A_REMPLACER", "migrations_dir": "migrations" }],
   "kv_namespaces": [{ "binding": "MEDIA", "id": "A_REMPLACER" }],
-  "vars": { "SALON_NAME": "Glam Nail Studio", "SALON_ADDRESS": "", "SITE_URL": "", "SENDER_EMAIL": "", "PRO_EMAIL": "" }
+  "vars": { "SALON_CITY": "Grenoble", "SALON_NAME": "Glam Nail Studio", "SALON_ADDRESS": "", "SITE_URL": "", "SENDER_EMAIL": "", "PRO_EMAIL": "" }
   // Secrets (npx wrangler secret put …) : PRO_PASSWORD, SESSION_SECRET (32 caractères ou plus), BREVO_API_KEY
 }

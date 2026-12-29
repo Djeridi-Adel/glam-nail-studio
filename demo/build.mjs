@@ -7,7 +7,7 @@ for (const f of ['src/core.js', 'src/store-memory.js', 'demo/demo.js']) fs.copyF
 const sql = R('migrations/0001_init.sql');
 const services = [...sql.matchAll(/\('([^']+)','([^']+)',(\d+),(\d+),(\d+)\)/g)].map((m, i) => ({ id: i + 1, category: m[1], name: m[2], minutes: +m[3], price_cents: +m[4], position: +m[5], active: 1 }));
 const hours = [...sql.split('INTO hours')[1].matchAll(/\((\d),(\d+),(\d+)\)/g)].map(m => ({ weekday: +m[1], start_min: +m[2], end_min: +m[3] }));
-if (services.length || !hours.length) throw new Error('Données initiales illisibles');
+if (!services.length || !hours.length) throw new Error('Données initiales illisibles');
 fs.writeFileSync(`${out}/seed.js`, `export const SEED = ${JSON.stringify({ services, hours }, null, 1)};\n`);
 const site = cut(R('public/index.html'), 'SITE').replace('<a href="mentions">Mentions légales</a>', '<span>Mentions légales : à compléter</span>').replace('href="gestion"', 'href="#espace-pro"');
 fs.writeFileSync(`${out}/index.html`, `<!DOCTYPE html>

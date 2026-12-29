@@ -1,5 +1,6 @@
 import { api, ics, mailFor, parisNow, addDays } from './core.js';
 import { d1Store } from './store-d1.js';
+import { home, robots, sitemap } from './seo.js';
 
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -58,7 +59,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), store = d1Store(env.DB), now = Date.now();
     if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32 || !env.PRO_PASSWORD) return json({ error: 'Configuration incomplète.' }, 500);
-    const salon = { name: env.SALON_NAME, address: env.SALON_ADDRESS, url: env.SITE_URL || url.origin };
+    const salon = { name: env.SALON_NAME, city: env.SALON_CITY, address: env.SALON_ADDRESS, url: (env.SITE_URL || url.origin).replace(/\/+$/, '') };
     const feed = (await sign(env.SESSION_SECRET, 'agenda')).slice(0, 40);
 
     if (url.pathname.startsWith('/agenda/')) {
@@ -66,6 +67,9 @@ export default {
       const today = parisNow(now).date, r = await store.between(addDays(today, -30), addDays(today, 365));
       return new Response(ics(r.bookings, now, { pro: true, name: salon.name }), { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'private, max-age=300' } });
     }
+    if (url.pathname === '/robots.txt') return robots(salon);
+    if (url.pathname === '/sitemap.xml') return sitemap(salon);
+    if (url.pathname === '/') return home(await env.ASSETS.fetch(req), salon, store);
     if (url.pathname.startsWith('/medias/')) return media(req, env, url.pathname.slice(8));
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
 

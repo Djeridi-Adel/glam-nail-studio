@@ -560,6 +560,16 @@ footer {
 #socials>*{padding: 14px}
 #socials img{margin-bottom:8px}
 
+.pitch .btn,#socials a{transition:transform .25s,box-shadow .25s,background .25s}
+@media(hover:hover){
+  .pitch .btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px #eab49b59}
+  #socials a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--gold),0 10px 28px #0006}
+}
+@media(prefers-reduced-motion:reduce){
+  .pitch .btn,#socials a{transition:none}
+  .pitch .btn:hover,#socials a:hover{transform:none}
+}
+
 @media(prefers-reduced-motion:reduce) {
     .bulle {
         transition: none
